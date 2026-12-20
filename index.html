@@ -72,8 +72,8 @@
     <h1> Witamy w teście decyzji leksykalnych </h1>
     <p> Za chwilę na ekranie wyświetlone zostaną ciągi liter. 
     <p> Twoim zadaniem będzie zadecydowanie, czy podany ciąg jest prawdziwym słowem w języku polskim.</p>
-    <p> Jeśli uważasz, że słowo jest <strong>prawdziwe</strong>, wciśnij <strong>F</strong> na klawiaturze lub <strong>lewy</strong> przycisk na ekranie.</p>
-    <p> Jeśli słowo jest <strong>fałszywe</strong>, wciśnij <strong>J</strong> na klawiaturze lub <strong>prawy</strong> przycisk na ekranie.</p>
+    <p> Jeśli uważasz, że słowo jest <strong>prawdziwe</strong>, wciśnij <strong>F</strong> na klawiaturze lub przycisk <strong>TAK</strong> na ekranie.</p>
+    <p> Jeśli słowo jest <strong>fałszywe</strong>, wciśnij <strong>J</strong> na klawiaturze lub przycisk <strong>NIE</strong> na ekranie.</p>
     <p> W tym zadaniu liczy się czas reakcji i dokładność. Staraj się odpowiadać szybko i poprawnie.</p>
     <p> Po rozpoczęciu testu na ekranie pojawi się symbol <strong>+</strong>. Skup na nim wzrok i przygotuj się do odpowiedzi.</p>
     <p> Kliknij dowolny przycisk, aby kontynuować.</p>`,
@@ -88,8 +88,8 @@
     stimulus: `<h1>+</h1>`,
     choices: 'NO_KEYS',
     prompt: `
-        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">lewo</button>
-        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">TAK</button>
+        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">NIE</button>`,
     trial_duration: 1000
 
   }
@@ -113,8 +113,8 @@
       stimulus: `<h1>${condition.characters}</h1>`,
       choices: ['f', 'j'],
       prompt: `
-        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">lewo</button>
-        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">TAK</button>
+        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">NIE</button>`,
       on_load: bindTouch,
       data: {
         collect: true,
