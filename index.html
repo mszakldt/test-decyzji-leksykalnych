@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Test decyzji leksykalnych</title>
+  <script src="https://unpkg.com/jspsych@7.3.4"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/extension-pipe@0.2.0"></script>
+  <link href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    @media (pointer: fine) {
+      [data-key] {
+        display: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body></body>
+
+<script>
+
+  const prefix = 'lexical_decision';
+  const dataPipeExperimentId = 'ud3YBpqSBQr6';
+  const participantId = new Date().toISOString().replace(/T/, '-').replace(/\..+/, '').replace(/:/g, '-');
+
+  let jsPsych = initJsPsych({
+    extensions: [
+      {
+        type: jsPsychExtensionPipe,
+        params: {
+          experiment_id: dataPipeExperimentId,
+          filename: `${prefix}-${participantId}.csv`,
+          data_string: () => jsPsych.data
+            .get()
+            .filter({ collect: true })
+            .ignore(['stimulus', 'trial_type', 'trial_index', 'plugin_version', 'collect', 'internal_node_id'])
+            .csv(),
+          wait_message: '<h1>Prosimy zaczekać...</h1><p>Zapisujemy Twoje wyniki.</p>',
+          done_message: '<h1>Dziękujemy za udział w badaniu!</h1><p>Prosimy przejść dalej w kwestionariuszu.</p>'
+        }
+      }
+    ]
+  });
+
+  let queryString = new URLSearchParams(window.location.search);
+
+  let qualtricsId = queryString.get('qualtricsId');
+
+  jsPsych.data.addProperties({ qualtricsId: qualtricsId });
+
+  function bindTouch() {
+    document.querySelectorAll('[data-key]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        let el = jsPsych.getDisplayContainerElement();
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: btn.dataset.key }));
+        el.dispatchEvent(new KeyboardEvent('keyup', { key: btn.dataset.key }));
+      }, { once: true });
+    });
+  }
+
+  let timeline = [];
+
+  let welcome = {
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `
+    <h1> Witamy w teście decyzji leksykalnych </h1>
+    <p> Za chwilę na ekranie wyświetlone zostaną ciągi liter. 
+    <p> Twoim zadaniem będzie zadecydowanie, czy podany ciąg jest prawdziwym słowem w języku polskim.</p>
+    <p> Jeśli uważasz, że słowo jest <strong>prawdziwe</strong>, wciśnij <strong>F</strong> na klawiaturze lub <strong>lewy</strong> przycisk na ekranie.</p>
+    <p> Jeśli słowo jest <strong>fałszywe</strong>, wciśnij <strong>J</strong> na klawiaturze lub <strong>prawy</strong> przycisk na ekranie.</p>
+    <p> W tym zadaniu liczy się czas reakcji i dokładność. Staraj się odpowiadać szybko i poprawnie.</p>
+    <p> Po rozpoczęciu testu na ekranie pojawi się symbol <strong>+</strong>. Skup na nim wzrok i przygotuj się do odpowiedzi.</p>
+    <p> Kliknij dowolny przycisk, aby kontynuować.</p>`,
+    prompt: `<button data-key=" " style="width:300px; height: 200px; font-size: 24px;touch-action:manipulation">Dalej</button>`,
+    on_load: bindTouch,
+
+  };
+  timeline.push(welcome);
+
+  let fixationTrial = {
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `<h1>+</h1>`,
+    choices: 'NO_KEYS',
+    trial_duration: 1000
+  }
+
+  timeline.push(fixationTrial);
+
+  // Lista słów
+  let conditions = [
+    { characters: 'słowo', isWord: true },
+    { characters: 'wołso', isWord: false },
+    { characters: 'krzak', isWord: true },
+    { characters: 'karzk', isWord: false },
+  ];
+
+  conditions = jsPsych.randomization.repeat(conditions, 1);
+  console.log(conditions);
+
+  for (let condition of conditions) {
+    let conditionTrial = {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: `<h1>${condition.characters}</h1>`,
+      choices: ['f', 'j'],
+      prompt: `
+        <button data-key="f" style="width:300px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
+        <button data-key="j" style="width:300px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+      on_load: bindTouch,
+      data: {
+        collect: true,
+        characters: condition.characters,
+      },
+      on_finish: function (data) {
+        if (data.response == 'f' && condition.isWord == true) {
+          data.correct = true;
+        } else if (data.response == 'j' && condition.isWord == false) {
+          data.correct = true;
+        } else {
+          data.correct = false;
+        }
+      }
+    }
+    timeline.push(conditionTrial);
+  }
+
+  jsPsych.run(timeline);
+
+</script>
+
+</html>
