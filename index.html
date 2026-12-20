@@ -88,8 +88,8 @@
     stimulus: `<h1>+</h1>`,
     choices: 'NO_KEYS',
     prompt: `
-        <button data-key="f" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
-        <button data-key="j" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">lewo</button>
+        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">prawo</button>`,
     trial_duration: 1000
 
   }
@@ -113,8 +113,8 @@
       stimulus: `<h1>${condition.characters}</h1>`,
       choices: ['f', 'j'],
       prompt: `
-        <button data-key="f" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
-        <button data-key="j" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+        <button data-key="f" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">lewo</button>
+        <button data-key="j" style="width:100px; height: 200px; font-size: 24px;touch-action:manipulation">prawo</button>`,
       on_load: bindTouch,
       data: {
         collect: true,
