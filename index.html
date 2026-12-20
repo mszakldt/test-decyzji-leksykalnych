@@ -16,6 +16,8 @@
     }
   </style>
 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 </head>
 
 <body></body>
@@ -85,7 +87,11 @@
     type: jsPsychHtmlKeyboardResponse,
     stimulus: `<h1>+</h1>`,
     choices: 'NO_KEYS',
+    prompt: `
+        <button data-key="f" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
+        <button data-key="j" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
     trial_duration: 1000
+
   }
 
   timeline.push(fixationTrial);
@@ -107,8 +113,8 @@
       stimulus: `<h1>${condition.characters}</h1>`,
       choices: ['f', 'j'],
       prompt: `
-        <button data-key="f" style="width:300px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
-        <button data-key="j" style="width:300px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
+        <button data-key="f" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">lewo</button>
+        <button data-key="j" style="width:200px; height: 400px; font-size: 24px;touch-action:manipulation">prawo</button>`,
       on_load: bindTouch,
       data: {
         collect: true,
